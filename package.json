@@ -1,0 +1,29 @@
+{
+  "name": "dbmonitor",
+  "version": "3.0.0",
+  "description": "DBMonitor — Database Observability Platform",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend-node"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:node\" \"npm run dev:frontend\" \"npm run dev:python\"",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:node": "npm run dev --workspace=backend-node",
+    "dev:python": "cd backend-python && uvicorn app.main:app --reload --port 8001",
+    "build": "npm run build --workspace=frontend && npm run build --workspace=backend-node",
+    "test": "npm run test --workspace=frontend && npm run test --workspace=backend-node",
+    "test:python": "cd backend-python && pytest -v",
+    "lint": "npm run lint --workspace=frontend && npm run lint --workspace=backend-node",
+    "format": "npm run format --workspace=frontend && npm run format --workspace=backend-node",
+    "install:python": "cd backend-python && pip install -r requirements.txt",
+    "setup": "npm install && npm run install:python"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

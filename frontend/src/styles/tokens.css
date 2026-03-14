@@ -1,0 +1,144 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   DBMonitor — Design Tokens
+   Estrategia: CSS custom properties + clase .dark en <html>
+   Uso en Tailwind: bg-[var(--bg-base)], text-[var(--text-primary)], etc.
+───────────────────────────────────────────────────────────────────────── */
+
+/* ── DARK (default) ───────────────────────────────────────────────────── */
+:root,
+.dark {
+  /* Backgrounds */
+  --bg-base:        #060a12;
+  --bg-surface:     #0a0e17;
+  --bg-elevated:    #0d1424;
+  --bg-hover:       #0d1424;
+  --bg-active:      #0f1f45;
+
+  /* Borders */
+  --border:         #1e2940;
+  --border-subtle:  #0d1424;
+  --border-focus:   #3b82f6;
+
+  /* Text */
+  --text-primary:   #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+  --text-faint:     #3b5280;
+  --text-ghost:     #2d4060;
+  --text-ultra:     #1e2940;
+
+  /* Accent */
+  --accent:         #3b82f6;
+  --accent-bright:  #60a5fa;
+  --accent-dim:     #1a4fd6;
+  --accent-bg:      #0a1628;
+  --accent-active:  #0f1f45;
+
+  /* Status */
+  --danger:         #ef4444;
+  --danger-bg:      #2d0a0a;
+  --danger-border:  #5c1a1a;
+  --warning:        #f59e0b;
+  --warning-bg:     #2d1a00;
+  --warning-border: #5c3a00;
+  --success:        #10b981;
+  --success-bg:     #0a2d1e;
+  --success-border: #1a3d28;
+
+  /* Engine identity */
+  --mysql:          #f59e0b;
+  --mysql-bg:       #1a0f00;
+  --mongodb:        #10b981;
+  --mongodb-bg:     #041a0f;
+
+  /* Sidebar */
+  --sidebar-bg:     #060a12;
+  --sidebar-width:  200px;
+  --topbar-bg:      #0a0e17;
+  --topbar-height:  48px;
+
+  /* Shadows */
+  --glow-blue:      0 0 20px rgba(59,130,246,0.07);
+  --glow-accent:    0 0 40px rgba(59,130,246,0.06);
+
+  /* Scrollbar */
+  --scrollbar-track: #060a12;
+  --scrollbar-thumb: #1e2940;
+}
+
+/* ── LIGHT ─────────────────────────────────────────────────────────────── */
+html:not(.dark) {
+  /* Backgrounds */
+  --bg-base:        #f1f5f9;
+  --bg-surface:     #ffffff;
+  --bg-elevated:    #f8fafc;
+  --bg-hover:       #f1f5f9;
+  --bg-active:      #dbeafe;
+
+  /* Borders */
+  --border:         #cbd5e1;
+  --border-subtle:  #e2e8f0;
+  --border-focus:   #3b82f6;
+
+  /* Text */
+  --text-primary:   #0f172a;
+  --text-secondary: #334155;
+  --text-muted:     #64748b;
+  --text-faint:     #94a3b8;
+  --text-ghost:     #cbd5e1;
+  --text-ultra:     #e2e8f0;
+
+  /* Accent — mismo en ambos temas */
+  --accent:         #2563eb;
+  --accent-bright:  #3b82f6;
+  --accent-dim:     #1d4ed8;
+  --accent-bg:      #eff6ff;
+  --accent-active:  #dbeafe;
+
+  /* Status */
+  --danger:         #dc2626;
+  --danger-bg:      #fef2f2;
+  --danger-border:  #fecaca;
+  --warning:        #d97706;
+  --warning-bg:     #fffbeb;
+  --warning-border: #fde68a;
+  --success:        #059669;
+  --success-bg:     #f0fdf4;
+  --success-border: #bbf7d0;
+
+  /* Engine */
+  --mysql:          #d97706;
+  --mysql-bg:       #fffbeb;
+  --mongodb:        #059669;
+  --mongodb-bg:     #f0fdf4;
+
+  /* Sidebar */
+  --sidebar-bg:     #ffffff;
+  --topbar-bg:      #ffffff;
+
+  /* Shadows */
+  --glow-blue:      0 0 20px rgba(37,99,235,0.08);
+  --glow-accent:    0 4px 20px rgba(37,99,235,0.06);
+
+  /* Scrollbar */
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+}
+
+/* ── Scrollbar global ──────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-ghost); }
+
+/* ── Transición global de tema ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+/* Excepción: no transicionar transforms ni opacity en animaciones */
+.animate-spin,
+.animate-pulse { transition: none !important; }

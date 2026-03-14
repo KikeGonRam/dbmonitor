@@ -1,0 +1,66 @@
+
+services:
+  # ── Frontend ──────────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+    environment:
+      - VITE_API_URL=http://backend-node:4000
+    depends_on:
+      - backend-node
+    networks:
+      - dbmonitor-net
+
+  # ── Backend Node ──────────────────────────────────────────────────────────
+  backend-node:
+    build:
+      context: .
+      dockerfile: backend-node/Dockerfile
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend-node/src:/app/src
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-prod}
+      - CORS_ORIGIN=http://localhost:3000
+      - PYTHON_API_URL=http://backend-python:8001
+      - MYSQL_HOST=localhost
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-secret}
+      - MYSQL_DATABASE=dbmonitor
+      - MONGO_URI=mongodb://localhost:27017/dbmonitor
+    networks:
+      - dbmonitor-net
+
+  # ── Backend Python ────────────────────────────────────────────────────────
+  backend-python:
+    build:
+      context: ./backend-python
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./backend-python/app:/app/app
+    environment:
+      - ENV=development
+      - NODE_API_URL=http://backend-node:4000
+      - MYSQL_HOST=localhost
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-secret}
+      - MYSQL_DATABASE=dbmonitor
+      - MONGO_URI=mongodb://localhost:27017
+    networks:
+      - dbmonitor-net
+
+
+
+networks:
+  dbmonitor-net:
+    driver: bridge
