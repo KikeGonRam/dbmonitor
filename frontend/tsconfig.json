@@ -2,6 +2,9 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "target": "ES2020",
+    // Vite empaqueta el código; tsc solo comprueba tipos. Sin esto, tsc escribía
+    // archivos .js junto a cada .tsx y esos .js ocultaban a los fuentes.
+    "noEmit": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",

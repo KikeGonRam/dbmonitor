@@ -1,11 +1,15 @@
+import type { ReactNode } from 'react'
+import Icon from './Icon'
+
 interface EmptyStateProps {
-  icon?: string
+  /** Icono del estado vacío. Usa `<Icon />` en lugar de emojis o caracteres. */
+  icon?: ReactNode
   title: string
   message?: string
   action?: { label: string; onClick: () => void }
 }
 
-export default function EmptyState({ icon = '◎', title, message, action }: EmptyStateProps) {
+export default function EmptyState({ icon = <Icon name="target" size={32} />, title, message, action }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
       <span className="text-3xl mb-3 opacity-30">{icon}</span>

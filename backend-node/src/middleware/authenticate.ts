@@ -1,12 +1,11 @@
 import { Request, Response, NextFunction } from 'express'
 import jwt from 'jsonwebtoken'
 import type { User } from '../../../shared/types'
+import { getJwtSecret } from '../config'
 
 export interface AuthRequest extends Request {
   user?: User
 }
-
-const JWT_SECRET = process.env.JWT_SECRET ?? 'dbmonitor-dev-secret-change-in-prod'
 
 export function authenticate(req: AuthRequest, res: Response, next: NextFunction) {
   const header = req.headers.authorization
@@ -21,7 +20,7 @@ export function authenticate(req: AuthRequest, res: Response, next: NextFunction
 
   const token = header.slice(7)
   try {
-    const payload = jwt.verify(token, JWT_SECRET) as User
+    const payload = jwt.verify(token, getJwtSecret(), { algorithms: ['HS256'] }) as User
     req.user = payload
     next()
   } catch {

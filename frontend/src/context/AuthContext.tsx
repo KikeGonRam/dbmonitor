@@ -31,8 +31,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setToken(t)
       setUser(u)
       localStorage.setItem('dbm_token', t)
-    } catch (err: any) {
-      setError(err.response?.data?.error ?? 'Credenciales inválidas')
+    } catch (err) {
+      const detail = (err as { response?: { data?: { error?: string } } }).response?.data?.error
+      setError(detail ?? 'Credenciales inválidas')
       throw err
     } finally {
       setIsLoading(false)

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { exportData } from '@/utils/api'
 import { useDbEngine } from '@/context/DbEngineContext'
 import { downloadBlob, cn } from '@/utils/helpers'
+import Icon from '@/components/ui/Icon'
 import type { ExportFormat, ExportSection } from '@shared/types'
 
 interface ExportModalProps {
@@ -176,7 +177,7 @@ export default function ExportModal({ onClose }: ExportModalProps) {
                     : 'bg-[#1a4fd6] text-white hover:bg-[#2563eb] shadow-[0_0_12px_rgba(59,130,246,0.2)]'
               )}
             >
-              {done ? '✓ Downloaded' : loading ? 'Exporting…' : `Export .${format}`}
+              {done ? <><Icon name="check" size={12} /> Downloaded</> : loading ? 'Exporting…' : `Export .${format}`}
             </button>
           </div>
         </div>

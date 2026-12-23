@@ -1,175 +1,171 @@
-# DBMonitor v3.0
+# DBMonitor
 
-Plataforma de observabilidad para bases de datos MySQL y MongoDB.
-Stack: React 18 · Vite · TypeScript · Tailwind CSS · Node.js · FastAPI · Docker
+[![CI](https://github.com/KikeGonRam/dbmonitor/actions/workflows/ci.yml/badge.svg)](https://github.com/KikeGonRam/dbmonitor/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.112-009688?logo=fastapi&logoColor=white)
+![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 
----
+Panel de observabilidad para bases de datos MySQL y MongoDB: KPIs, consultas lentas, conexiones,
+almacenamiento y alertas, con vistas de detalle por motor y exportación a JSON y CSV.
 
-## Estructura del monorepo
+> **Estado del proyecto: demostración con datos simulados.** Ni la API Node ni el motor Python se
+> conectan hoy a una base de datos real; generan métricas de ejemplo. Sirve para ver la interfaz,
+> la autenticación y la arquitectura completas. Conectar MySQL o MongoDB reales es el siguiente
+> paso natural (ver [Limitaciones](#limitaciones-conocidas)).
 
-```
-dbmonitor/
-├── frontend/          React 18 + Vite + TypeScript
-├── backend-node/      Node.js + Express + JWT
-├── backend-python/    FastAPI + Pandas + PyMongo
-├── shared/            Tipos TypeScript compartidos
-└── docker-compose.yml Orquestación completa
-```
+![Panel principal](docs/capturas/dashboard-dark.png)
 
-## Requisitos
+## Capturas
 
-- Docker 24+ y Docker Compose v2
-- Node.js 20+ (solo para desarrollo local sin Docker)
-- Python 3.11+ (solo para desarrollo local sin Docker)
+| Inicio de sesión | Consultas lentas |
+| --- | --- |
+| ![Inicio de sesión](docs/capturas/login.png) | ![Consultas lentas](docs/capturas/slow-queries.png) |
+| **Almacenamiento** | **Alertas** |
+| ![Almacenamiento](docs/capturas/storage.png) | ![Alertas](docs/capturas/alerts.png) |
+| **Detalle MySQL** | **Detalle MongoDB** |
+| ![Detalle MySQL](docs/capturas/mysql.png) | ![Detalle MongoDB](docs/capturas/mongodb.png) |
 
----
-
-## Inicio rápido con Docker
-
-```bash
-# 1. Clonar y entrar al directorio
-git clone <repo-url> dbmonitor && cd dbmonitor
-
-# 2. Copiar variables de entorno
-cp .env.example .env
-
-# 3. Levantar todos los servicios
-docker compose up --build
-
-# 4. Abrir en el navegador
-open http://localhost:3000
-```
-
-Credenciales por defecto:
-| Usuario  | Contraseña  | Rol    |
-|----------|-------------|--------|
-| admin    | admin123    | admin  |
-| viewer   | viewer123   | viewer |
-
----
-
-## Desarrollo local (sin Docker)
-
-### Frontend
-```bash
-cd frontend
-npm install
-npm run dev          # http://localhost:3000
-```
-
-### Backend Node
-```bash
-cd backend-node
-npm install
-npm run dev          # http://localhost:4000
-```
-
-### Backend Python
-```bash
-cd backend-python
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8001
-```
-
----
-
-## Variables de entorno
-
-Crear `.env` en la raíz basándose en `.env.example`:
-
-```env
-# JWT
-JWT_SECRET=cambia_esto_en_produccion
-JWT_EXPIRES_IN=8h
-
-# MySQL (simulado o real)
-MYSQL_HOST=localhost
-MYSQL_PORT=3306
-MYSQL_USER=root
-MYSQL_PASSWORD=secret
-MYSQL_DATABASE=dbmonitor
-
-# MongoDB (simulado o real)
-MONGO_URI=mongodb://localhost:27017
-MONGO_DATABASE=dbmonitor
-
-# Puertos
-FRONTEND_PORT=3000
-NODE_API_PORT=4000
-PYTHON_API_PORT=8001
-```
-
----
-
-## Puertos
-
-| Servicio       | Puerto |
-|----------------|--------|
-| Frontend       | 3000   |
-| API Node.js    | 4000   |
-| API Python     | 8001   |
-| MySQL          | 3306   |
-| MongoDB        | 27017  |
-
----
-
-## Scripts disponibles
-
-### Frontend
-```bash
-npm run dev       # Servidor de desarrollo
-npm run build     # Build de producción
-npm run preview   # Preview del build
-npm run typecheck # Verificar TypeScript
-npm run lint      # ESLint
-```
-
-### Backend Node
-```bash
-npm run dev       # ts-node-dev con hot reload
-npm run build     # Compilar TypeScript
-npm run start     # Iniciar desde dist/
-npm run test      # Jest
-```
-
-### Backend Python
-```bash
-uvicorn main:app --reload  # Desarrollo
-pytest                     # Tests
-```
-
----
-
-## Características v3.0
-
-- **Dashboard** — KPIs en tiempo real, gráficas CPU/Mem/I/O, auto-refresh 3s
-- **Slow Queries** — Tabla con filtros, filas expandibles, duración y estado
-- **Connections** — Monitor de conexiones activas por usuario/host
-- **Storage** — Uso por base de datos con barra de progreso y chart
-- **Alerts** — Sistema de alertas con Acknowledge y Resolve
-- **MySQL Drill-Down** — Distribución de engines, acordeón por DB y tablas
-- **MongoDB Drill-Down** — Collections, avgDocSize, badges capped
-- **Auth** — Login con JWT, guard de rutas, roles admin/viewer
-- **Export** — JSON y CSV por sección
-- **Temas** — Dark / Light con tokens CSS, toggle en topbar
-- **Responsive** — Sidebar colapsable, overlay mobile, hamburger
-
----
+También hay tema claro: [panel en tema claro](docs/capturas/dashboard-light.png).
 
 ## Arquitectura
 
 ```
-Browser → Frontend (React/Vite :3000)
-            ↓ /api/*
-          Backend Node (:4000)   ← JWT auth, métricas, export
-            ↓ /analysis/*
-          Backend Python (:8001) ← análisis avanzado, forecasts
-            ↓
-          MySQL (:3306) + MongoDB (:27017)
+Navegador ──> Frontend (React + Vite, :3000)
+                   │  /api/*  (proxy de Vite en desarrollo)
+                   v
+              API Node (Express, :4000)      JWT, métricas, exportación
+              Motor Python (FastAPI, :8001)  análisis y pronósticos (servicio independiente)
 ```
 
----
+| Carpeta | Contenido |
+| --- | --- |
+| `frontend/` | React 18, Vite, TypeScript, Tailwind y recharts. Pruebas con Jest y Testing Library. |
+| `backend-node/` | Express, JWT (HS256), bcryptjs y zod. Pruebas con Jest y supertest. |
+| `backend-python/` | FastAPI, pandas y numpy. Pruebas con pytest. |
+| `shared/` | Tipos TypeScript compartidos entre frontend y API. |
+| `scripts/` | Script de inicialización de MongoDB. |
+
+La API Node y el motor Python son servicios independientes: hoy la API Node no llama al motor
+Python. El motor expone sus propios endpoints de análisis (abajo).
+
+## Requisitos
+
+- Node.js 22 (o 20) y npm
+- Python 3.12 para el motor de análisis
+- Docker y Docker Compose v2, opcional
+
+## Inicio rápido
+
+```powershell
+git clone https://github.com/KikeGonRam/dbmonitor.git
+cd dbmonitor
+npm install
+npm run dev:node        # API en http://localhost:4000
+npm run dev:frontend    # interfaz en http://localhost:3000
+```
+
+El motor Python se instala y arranca aparte:
+
+```powershell
+cd backend-python
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload --port 8001
+```
+
+Con Docker:
+
+```powershell
+docker compose up --build
+```
+
+### Acceso en desarrollo
+
+Fuera de producción existen dos usuarios de demostración, `admin` (rol admin) y `viewer` (rol
+viewer). Sus contraseñas por defecto están en `backend-node/src/config.ts` y la pantalla de login
+las recuerda. **No existen en producción.**
+
+## Configuración
+
+Copia `.env.example` a `.env`. Variables principales:
+
+| Variable | Uso |
+| --- | --- |
+| `JWT_SECRET` | Secreto de firma. **Obligatorio en producción, mínimo 32 caracteres**; sin él la API no arranca. En desarrollo hay un valor de respaldo. |
+| `JWT_EXPIRES_IN` | Duración del token (por defecto `8h`). |
+| `DEFAULT_ADMIN_USER`, `DEFAULT_ADMIN_PASS` | Usuario y contraseña del administrador. En producción el usuario solo se crea si defines la contraseña. |
+| `DEFAULT_VIEWER_USER`, `DEFAULT_VIEWER_PASS` | Igual, para el rol de solo lectura. |
+| `CORS_ORIGIN` | Origen permitido para el frontend. |
+| `PORT` | Puerto de la API Node (4000). |
+| `VITE_API_URL` | Destino del proxy de desarrollo de Vite. |
+| `MYSQL_*`, `MONGO_URI`, `MONGO_DB` | Reservadas para conectores reales; hoy no se usan para conectar. |
+
+Para producción:
+
+```powershell
+$env:NODE_ENV = "production"
+$env:JWT_SECRET = node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+$env:DEFAULT_ADMIN_PASS = "<una contraseña larga y propia>"
+npm run build
+npm run start --workspace=backend-node
+```
+
+## API
+
+### Node (`:4000`)
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| POST | `/api/auth/login` | Devuelve un token JWT y el usuario. |
+| POST | `/api/auth/verify` | Valida un token. |
+| GET | `/api/metrics/kpi`, `performance`, `slow-queries`, `connections`, `storage`, `alerts` | Métricas del panel. Requieren token. |
+| GET | `/api/mysql/detail`, `/api/mongo/detail` | Detalle por motor. Requieren token. |
+| POST | `/api/export` | Exporta una sección en JSON o CSV. Requiere token. |
+
+### Python (`:8001`)
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| GET | `/health` | Estado del servicio. |
+| GET | `/mysql/slow-queries`, `/mongo/slow-operations` | Estadísticas de consultas u operaciones lentas. |
+| GET | `/mysql/storage-forecast`, `/mongo/storage-forecast` | Regresión lineal del crecimiento y días hasta llenar la capacidad (`capacity_gb`). |
+| GET | `/mysql/index-analysis` | Índices sin uso, faltantes y duplicados. |
+| GET | `/mongo/doc-analysis` | Tamaño de documentos por base y colección. |
+
+La documentación interactiva de FastAPI está en `http://localhost:8001/docs`.
+
+## Pruebas y calidad
+
+```powershell
+npm run typecheck      # tipos de frontend y API
+npm run lint           # ESLint
+npm test               # Jest: frontend y API Node, con umbrales de cobertura
+npm run test:python    # pytest con cobertura mínima del 90 %
+```
+
+Resultado actual: API Node 57 pruebas con cobertura cercana al 100 %, frontend 48 pruebas y motor
+Python 19 pruebas con 100 % de cobertura. Las pruebas de la API cubren tokens expirados,
+firmados con otro secreto y con `alg: none`, además de los permisos por rol.
+
+El workflow [`ci.yml`](.github/workflows/ci.yml) ejecuta en cada pull request: tipos, lint, pruebas,
+compilación, `npm audit` de producción, `ruff` y `pytest` en Python 3.12, y la construcción de las
+imágenes Docker. Dependabot revisa npm, pip, Docker y GitHub Actions cada semana.
+
+## Limitaciones conocidas
+
+- Los datos son simulados. Para usar MySQL o MongoDB reales hay que agregar los conectores
+  (`mysql2` y `mongodb` en Node, `mysql-connector-python` y `pymongo` en Python) y reemplazar los
+  generadores de `backend-node/src/utils/mockData.ts` y `backend-python/app/services/`.
+- No hay base de datos propia: los usuarios viven en memoria, definidos por variables de entorno.
+- La API Node no consume el motor Python; son servicios paralelos.
+- El `docker-compose.yml` es de desarrollo (recarga en caliente) y no incluye contenedores de
+  MySQL ni de MongoDB.
+
+## Seguridad
+
+Consulta [SECURITY.md](SECURITY.md) para reportar vulnerabilidades y ver qué protege el proyecto.
 
 ## Licencia
 
-MIT — Proyecto personal de aprendizaje.
+MIT. Proyecto personal de aprendizaje.

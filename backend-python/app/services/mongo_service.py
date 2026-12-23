@@ -72,7 +72,8 @@ def forecast_storage(capacity_gb: float = 500.0) -> StorageForecast:
     slope   = float(coeffs[0])
     current = float(df["used_gb"].iloc[-1])
     remaining = capacity_gb - current
-    days_left = int(remaining / slope) if slope > 0 else None
+    # Nunca negativo: si el uso ya supera la capacidad, quedan 0 días.
+    days_left = max(int(remaining / slope), 0) if slope > 0 else None
 
     trend = [
         StorageTrendPoint(
@@ -85,7 +86,7 @@ def forecast_storage(capacity_gb: float = 500.0) -> StorageForecast:
 
     rec = (
         f"MongoDB creciendo {slope:.2f} GB/día. Llegarás al límite en {days_left} días."
-        if days_left and days_left < 90
+        if days_left is not None and days_left < 90
         else "El almacenamiento de MongoDB está dentro de parámetros normales."
     )
 

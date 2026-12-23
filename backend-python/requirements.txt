@@ -1,28 +1,19 @@
-# ── Web framework ──────────────────────────────────────────────────────────
+# Dependencias de ejecución del motor de análisis (versiones fijadas).
+# Pruebas y lint están en requirements-dev.txt.
+#
+# Los conectores reales (mysql-connector-python, pymongo...) no se incluyen porque
+# los servicios actuales trabajan con datos simulados; agrégalos al implementar
+# consultas reales.
+
+# Framework web
 fastapi==0.112.0
 uvicorn[standard]==0.30.6
 
-# ── Data analysis ──────────────────────────────────────────────────────────
+# Análisis de datos
 pandas==2.2.2
 numpy==1.26.4
 
-# ── Database connectors ─────────────────────────────────────────────────────
-mysql-connector-python==9.0.0
-SQLAlchemy==2.0.31
-pymongo==4.8.0
-motor==3.5.1           # async MongoDB
-
-# ── Utilities ──────────────────────────────────────────────────────────────
-python-dotenv==1.0.1
+# Configuración y validación
 pydantic==2.8.2
 pydantic-settings==2.4.0
-httpx==0.27.0
-
-# ── Testing ─────────────────────────────────────────────────────────────────
-pytest==8.3.2
-pytest-asyncio==0.23.8
-httpx==0.27.0
-
-# ── Linting ─────────────────────────────────────────────────────────────────
-black==24.8.0
-flake8==7.1.1
+python-dotenv==1.0.1

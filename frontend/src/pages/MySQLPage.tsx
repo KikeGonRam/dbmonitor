@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { fetchMysqlDetail } from '@/utils/api'
 import { cn, formatNumber, formatUptime } from '@/utils/helpers'
+import Icon from '@/components/ui/Icon'
 import type { MySqlDetailResponse, MySqlDatabase, MySqlTable, MySqlStorageEngine } from '@shared/types'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -107,7 +108,7 @@ function TablesGrid({ tables }: { tables: MySqlTable[] }) {
         sortKey === k ? 'text-[#60a5fa]' : 'text-[#3b5280] hover:text-[#475569]'
       )}
     >
-      {label}{sortKey === k && <span>{sortDir === 'desc' ? '↓' : '↑'}</span>}
+      {label}{sortKey === k && <Icon name={sortDir === 'desc' ? 'arrow-down' : 'arrow-up'} size={10} />}
     </button>
   )
 
@@ -282,7 +283,7 @@ export default function MySQLPage() {
             {/* Uptime pill */}
             <span className="text-[8px] tracking-wider text-[#10b981] px-1.5 py-0.5
                             rounded border border-[#0a2d1e] bg-[#040e0a]">
-              ● online
+              <Icon name="dot" size={8} /> online
             </span>
           </div>
           <p className="text-[8px] tracking-wider text-[#2d4060]">
@@ -368,7 +369,7 @@ export default function MySQLPage() {
             </>
           ) : (
             <div className="py-20 text-center text-[9px] tracking-wider text-[#2d4060]">
-              ← Select a database
+              <Icon name="arrow-left" size={12} /> Select a database
             </div>
           )}
         </div>

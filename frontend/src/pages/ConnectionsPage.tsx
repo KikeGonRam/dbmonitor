@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, memo } from 'react'
 import EmptyState            from '@/components/ui/EmptyState'
+import Icon                  from '@/components/ui/Icon'
 import { WithErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { fetchConnections }  from '@/utils/api'
 import type { DbConnection } from '@shared/types'
@@ -232,7 +233,7 @@ export default function ConnectionsPage() {
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            icon="⊘"
+            icon={<Icon name="ban" size={32} />}
             title="No connections"
             message={search || statusF !== 'all' ? 'No results match current filters.' : 'No active connections.'}
             action={search || statusF !== 'all'

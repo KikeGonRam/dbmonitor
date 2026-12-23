@@ -33,7 +33,7 @@ services:
       - PYTHON_API_URL=http://backend-python:8001
       - MYSQL_HOST=localhost
       - MYSQL_USER=root
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-secret}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-}
       - MYSQL_DATABASE=dbmonitor
       - MONGO_URI=mongodb://localhost:27017/dbmonitor
     networks:
@@ -53,7 +53,7 @@ services:
       - NODE_API_URL=http://backend-node:4000
       - MYSQL_HOST=localhost
       - MYSQL_USER=root
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-secret}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-}
       - MYSQL_DATABASE=dbmonitor
       - MONGO_URI=mongodb://localhost:27017
     networks:

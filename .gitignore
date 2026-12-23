@@ -1,5 +1,9 @@
 # Dependencies
 node_modules/
+
+# Salida de compilación suelta (los fuentes son .ts/.tsx)
+frontend/src/**/*.js
+shared/**/*.js
 __pycache__/
 *.pyc
 .venv/
