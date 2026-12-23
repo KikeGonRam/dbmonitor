@@ -15,5 +15,5 @@ numpy==1.26.4
 
 # Configuración y validación
 pydantic==2.8.2
-pydantic-settings==2.4.0
+pydantic-settings==2.16.4
 python-dotenv==1.0.1
