@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { formatNumber, formatUptime } from '@/utils/helpers'
+import Icon from '@/components/ui/Icon'
 import type { KpiMetrics } from '@shared/types'
 
 // ── Icons ────────────────────────────────────────────────────────────────
@@ -116,7 +117,7 @@ function KpiCard({ label, value, subvalue, icon: IconComp, variant = 'default', 
                         : trend === 'down' ? 'var(--success)'
                         :                    'var(--text-faint)',
             }}>
-            {trend === 'up' ? '▲' : trend === 'down' ? '▼' : '—'} {trendPct}%
+            {trend === 'up' ? <Icon name="arrow-up" size={10} /> : trend === 'down' ? <Icon name="arrow-down" size={10} /> : '—'} {trendPct}%
           </span>
         )}
       </div>

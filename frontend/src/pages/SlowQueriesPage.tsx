@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, memo } from 'react'
 import EmptyState from '@/components/ui/EmptyState'
+import Icon from '@/components/ui/Icon'
 import { WithErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { fetchSlowQueries } from '@/utils/api'
 import { formatMs, formatTimestamp } from '@/utils/helpers'
@@ -60,7 +61,7 @@ const QueryRow = memo(function QueryRow({ query }: { query: SlowQuery }) {
         <td className="px-3 py-2.5"><DurationBadge ms={query.durationMs} /></td>
         <td className="px-3 py-2.5"><StatusBadge status={query.status} /></td>
         <td className="px-3 py-2.5 text-[10px] text-center" style={{ color: 'var(--text-ghost)' }}>
-          {expanded ? '▲' : '▼'}
+          <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={10} />
         </td>
       </tr>
       {expanded && (
@@ -233,7 +234,7 @@ export default function SlowQueriesPage() {
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            icon="◎"
+            icon={<Icon name="target" size={32} />}
             title="No slow queries"
             message={
               search || statusF !== 'all' || durationF !== 'all'

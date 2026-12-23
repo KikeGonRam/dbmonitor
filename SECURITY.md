@@ -1,21 +1,29 @@
-# Security Policy
+# Politica de seguridad
 
-## Supported Versions
+## Versiones con soporte
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Solo se mantiene la rama `main` (version 3.x).
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Como reportar una vulnerabilidad
 
-## Reporting a Vulnerability
+No abras un issue publico. Usa el aviso privado de GitHub:
+**Security > Report a vulnerability** en este repositorio.
 
-Use this section to tell people how to report a vulnerability.
+Se responde en un plazo razonable y se coordina la correccion antes de publicar los detalles.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Que cubre este proyecto
+
+- La API Node autentica con JWT firmado con HS256. En produccion exige un `JWT_SECRET` de al
+  menos 32 caracteres y no arranca sin el.
+- Los usuarios de demostracion (`admin` y `viewer`) solo existen fuera de produccion. En
+  produccion se crean unicamente si defines sus contrasenas con `DEFAULT_ADMIN_PASS` y
+  `DEFAULT_VIEWER_PASS`.
+- No hay credenciales de bases de datos en el codigo. Las variables `MYSQL_*` y `MONGO_*` se
+  leen del entorno.
+- Los datos que muestra la aplicacion son simulados: el proyecto no se conecta a bases de datos
+  reales, por lo que no maneja datos de terceros.
+
+## Dependencias
+
+Dependabot revisa npm, pip, Docker y GitHub Actions cada semana, y el CI ejecuta
+`npm audit` sobre las dependencias de produccion.

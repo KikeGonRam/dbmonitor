@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, memo } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import EmptyState            from '@/components/ui/EmptyState'
+import Icon                  from '@/components/ui/Icon'
 import { WithErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { fetchStorage }      from '@/utils/api'
 import { formatBytes }       from '@/utils/helpers'
@@ -291,7 +292,7 @@ export default function StoragePage() {
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            icon="◫"
+            icon={<Icon name="storage" size={32} />}
             title="No databases found"
             message={search ? 'No results match the search.' : 'No storage data available.'}
             action={search ? { label: 'Clear search', onClick: () => setSearch('') } : undefined}

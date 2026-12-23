@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import KpiCards from '@/components/dashboard/KpiCards'
 import { PerformanceChart, DiskIoChart, ConnectionsChart, StorageChart } from '@/components/dashboard/Charts'
 import { WithErrorBoundary } from '@/components/ui/ErrorBoundary'
+import Icon from '@/components/ui/Icon'
 import { fetchKpi, fetchPerformance, fetchConnections, fetchStorage } from '@/utils/api'
 import type { KpiMetrics, PerformanceDataPoint, DbConnection, DatabaseStorage } from '@shared/types'
 
@@ -50,7 +51,7 @@ export default function DashboardOverview() {
             className="text-[9px] tracking-widest uppercase px-2 py-1 rounded border transition-colors"
             style={{ color: 'var(--danger)', borderColor: 'var(--danger-border)' }}
           >
-            ↺ Retry
+            <Icon name="retry" size={12} /> Retry
           </button>
         )}
       </div>

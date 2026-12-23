@@ -16,8 +16,9 @@
     "test": "npm run test --workspace=frontend && npm run test --workspace=backend-node",
     "test:python": "cd backend-python && pytest -v",
     "lint": "npm run lint --workspace=frontend && npm run lint --workspace=backend-node",
+    "typecheck": "npm run typecheck --workspace=frontend && npm run typecheck --workspace=backend-node",
     "format": "npm run format --workspace=frontend && npm run format --workspace=backend-node",
-    "install:python": "cd backend-python && pip install -r requirements.txt",
+    "install:python": "cd backend-python && pip install -r requirements-dev.txt",
     "setup": "npm install && npm run install:python"
   },
   "devDependencies": {

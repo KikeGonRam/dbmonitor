@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, memo } from 'react'
 import EmptyState from '@/components/ui/EmptyState'
+import Icon from '@/components/ui/Icon'
 import { WithErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { fetchAlerts } from '@/utils/api'
 import { formatTimestamp } from '@/utils/helpers'
@@ -215,7 +216,7 @@ export default function AlertsPage() {
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            icon="✓"
+            icon={<Icon name="check" size={32} />}
             title={filter === 'all' ? 'No alerts' : `No ${filter} alerts`}
             message={filter === 'all' ? 'All systems operational.' : 'Try a different filter.'}
             action={filter !== 'all' ? { label: 'Show all', onClick: () => setFilter('all') } : undefined}
