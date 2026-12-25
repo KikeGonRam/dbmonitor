@@ -1,15 +1,10 @@
-import { Router, Response } from 'express'
-import { authenticate, AuthRequest } from '../middleware/authenticate'
-import type { MySqlDetailResponse } from '../../../shared/types'
-import { generateMockMysqlDetail } from '../utils/mockData'
+import { Router } from 'express'
+import { mysqlDetail } from '../controllers/metricsController'
+import { authenticate } from '../middleware/authenticate'
 
 const router = Router()
 router.use(authenticate)
 
-// GET /api/mysql/detail
-router.get('/detail', (_req: AuthRequest, res: Response) => {
-  const data: MySqlDetailResponse = generateMockMysqlDetail()
-  res.json({ success: true, data, timestamp: new Date().toISOString(), engine: 'mysql' })
-})
+router.get('/detail', mysqlDetail)
 
 export default router

@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback, ReactNode } from 'react'
 import type { User, LoginRequest, LoginResponse } from '@shared/types'
-import { api } from '@/utils/api'
+import { api } from '@/services/api'
 
 interface AuthContextType {
   user:    User | null

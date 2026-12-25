@@ -3,9 +3,9 @@ import type { ReactNode } from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import ProtectedRoute from '@/components/auth/ProtectedRoute'
 import { AuthProvider, useAuth } from '@/context/AuthContext'
-import { api } from '@/utils/api'
+import { api } from '@/services/api'
 
-jest.mock('@/utils/api', () => ({ api: { post: jest.fn() } }))
+jest.mock('@/services/api', () => ({ api: { post: jest.fn() } }))
 const post = api.post as jest.Mock
 
 const wrapper = ({ children }: { children: ReactNode }) => <AuthProvider>{children}</AuthProvider>

@@ -11,11 +11,11 @@ module.exports = {
   },
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   collectCoverageFrom: [
+    'src/hooks/{useRemoteData,useSelectedDatabase,useSortedRows}.ts',
     'src/utils/helpers.ts',
-    'src/components/ui/EmptyState.tsx',
-    'src/components/ui/Icon.tsx',
-    'src/components/auth/ProtectedRoute.tsx',
+    'src/components/{auth,detail,mongo,mysql,queries,storage,ui}/**/*.tsx',
     'src/context/AuthContext.tsx',
+    'src/pages/{MongoPage,MySQLPage,SlowQueriesPage,StoragePage}.tsx',
   ],
   coverageThreshold: {
     global: { statements: 85, branches: 70, functions: 85, lines: 85 },

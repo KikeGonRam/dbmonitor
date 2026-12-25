@@ -1,38 +1,30 @@
-import { useState, useEffect, useCallback } from 'react'
 import KpiCards from '@/components/dashboard/KpiCards'
 import { PerformanceChart, DiskIoChart, ConnectionsChart, StorageChart } from '@/components/dashboard/Charts'
 import { WithErrorBoundary } from '@/components/ui/ErrorBoundary'
+import { useRemoteData } from '@/hooks/useRemoteData'
 import Icon from '@/components/ui/Icon'
-import { fetchKpi, fetchPerformance, fetchConnections, fetchStorage } from '@/utils/api'
+import { fetchKpi, fetchPerformance, fetchConnections, fetchStorage } from '@/services/api'
 import type { KpiMetrics, PerformanceDataPoint, DbConnection, DatabaseStorage } from '@shared/types'
 
+interface Overview {
+  kpi: KpiMetrics | null
+  performance: PerformanceDataPoint[]
+  connections: DbConnection[]
+  storage: DatabaseStorage[]
+}
+
+const EMPTY: Overview = { kpi: null, performance: [], connections: [], storage: [] }
+
+async function fetchOverview(): Promise<Overview> {
+  const [kpi, performance, connections, storage] = await Promise.all([
+    fetchKpi(), fetchPerformance(), fetchConnections(), fetchStorage(),
+  ])
+  return { kpi, performance, connections, storage }
+}
+
 export default function DashboardOverview() {
-  const [kpi,         setKpi]         = useState<KpiMetrics | null>(null)
-  const [performance, setPerformance] = useState<PerformanceDataPoint[]>([])
-  const [connections, setConnections] = useState<DbConnection[]>([])
-  const [storage,     setStorage]     = useState<DatabaseStorage[]>([])
-  const [loading,     setLoading]     = useState(true)
-  const [error,       setError]       = useState<string | null>(null)
-
-  const load = useCallback(async () => {
-    setError(null)
-    try {
-      const [k, p, c, s] = await Promise.all([
-        fetchKpi(), fetchPerformance(), fetchConnections(), fetchStorage(),
-      ])
-      setKpi(k); setPerformance(p); setConnections(c); setStorage(s)
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Failed to load data')
-    }
-    finally { setLoading(false) }
-  }, [])
-
-  useEffect(() => {
-    void load()
-    const handler = () => void load()
-    window.addEventListener('dbm:refresh', handler)
-    return () => window.removeEventListener('dbm:refresh', handler)
-  }, [load])
+  const { data, loading, error, reload } = useRemoteData(fetchOverview, EMPTY, 'Failed to load data')
+  const { kpi, performance, connections, storage } = data
 
   return (
     <div className="space-y-5" role="main" aria-label="Dashboard Overview">
@@ -47,7 +39,7 @@ export default function DashboardOverview() {
         </div>
         {error && (
           <button
-            onClick={() => void load()}
+            onClick={() => void reload()}
             className="text-[9px] tracking-widest uppercase px-2 py-1 rounded border transition-colors"
             style={{ color: 'var(--danger)', borderColor: 'var(--danger-border)' }}
           >

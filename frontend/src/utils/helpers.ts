@@ -1,5 +1,3 @@
-import type { TimeRange } from '@shared/types'
-
 // ── Format numbers ─────────────────────────────────────────────────────────
 export function formatBytes(mb: number): string {
   if (mb >= 1024) return `${(mb / 1024).toFixed(2)} GB`
@@ -7,16 +5,29 @@ export function formatBytes(mb: number): string {
   return `${(mb * 1024).toFixed(0)} KB`
 }
 
+/** Tamaño en MB o GB, sin bajar a KB, para las tablas de detalle. */
+export function formatMb(mb: number, gbDecimals = 2): string {
+  return mb >= 1024 ? `${(mb / 1024).toFixed(gbDecimals)} GB` : `${mb.toFixed(1)} MB`
+}
+
+/** Tamaño de un documento; la entrada está en bytes. */
+export function formatDocSize(bytes: number): string {
+  if (bytes >= 1_048_576) return `${(bytes / 1_048_576).toFixed(2)} MB`
+  if (bytes >= 1_024)     return `${(bytes / 1_024).toFixed(1)} KB`
+  return `${bytes} B`
+}
+
+/** Tiempo de una conexión en horas, minutos y segundos. */
+export function formatSeconds(s: number): string {
+  if (s >= 3600) return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`
+  if (s >= 60)   return `${Math.floor(s / 60)}m ${s % 60}s`
+  return `${s}s`
+}
+
 export function formatNumber(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
   if (n >= 1_000)     return `${(n / 1_000).toFixed(1)}K`
   return n.toString()
-}
-
-export function formatDuration(ms: number): string {
-  if (ms >= 60_000) return `${(ms / 60_000).toFixed(1)}m`
-  if (ms >= 1_000)  return `${(ms / 1_000).toFixed(2)}s`
-  return `${ms}ms`
 }
 
 export function formatUptime(seconds: number): string {
@@ -28,36 +39,12 @@ export function formatUptime(seconds: number): string {
   return `${m}m`
 }
 
-// ── Time range ─────────────────────────────────────────────────────────────
-export function timeRangeToMs(range: TimeRange): number {
-  const map: Record<TimeRange, number> = {
-    '1h':  3_600_000,
-    '6h':  21_600_000,
-    '24h': 86_400_000,
-    '7d':  604_800_000,
-    '30d': 2_592_000_000,
-  }
-  return map[range]
-}
-
 export function formatTimestamp(iso: string): string {
   return new Date(iso).toLocaleTimeString('es-MX', {
     hour:   '2-digit',
     minute: '2-digit',
     second: '2-digit',
   })
-}
-
-// ── Export helpers ─────────────────────────────────────────────────────────
-export function generateCSV<T extends Record<string, unknown>>(
-  rows: T[],
-  columns: (keyof T)[]
-): string {
-  const header = columns.join(',')
-  const body   = rows
-    .map(r => columns.map(c => JSON.stringify(r[c] ?? '')).join(','))
-    .join('\n')
-  return `${header}\n${body}`
 }
 
 export function downloadBlob(content: string, filename: string, mime: string) {
@@ -71,18 +58,6 @@ export function downloadBlob(content: string, filename: string, mime: string) {
 // ── Extra formatters ──────────────────────────────────────────────────────
 export function formatMs(ms: number): string {
   return ms >= 1000 ? `${(ms / 1000).toFixed(2)}s` : `${ms}ms`
-}
-
-export function clamp(val: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, val))
-}
-
-export function severityLevel(
-  val: number, warn: number, crit: number
-): 'ok' | 'warning' | 'danger' {
-  if (val >= crit) return 'danger'
-  if (val >= warn) return 'warning'
-  return 'ok'
 }
 
 // ── Class merging ──────────────────────────────────────────────────────────

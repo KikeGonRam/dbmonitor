@@ -1,10 +1,10 @@
 import type { NextFunction, Request, Response } from 'express'
 import jwt from 'jsonwebtoken'
 import request from 'supertest'
-import app from '../src/app'
-import { errorHandler } from '../src/middleware/errorHandler'
-import { AuthRequest, requireRole } from '../src/middleware/authenticate'
-import { bearer, tokenFor } from './helpers'
+import app from '../../src/app'
+import { errorHandler } from '../../src/middleware/errorHandler'
+import { AuthRequest, requireRole } from '../../src/middleware/authenticate'
+import { bearer, tokenFor } from '../helpers'
 
 describe('authenticate (vía /api/metrics/kpi)', () => {
   it('sin cabecera Authorization devuelve 401', async () => {

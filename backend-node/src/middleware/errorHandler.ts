@@ -1,4 +1,6 @@
 import { Request, Response, NextFunction } from 'express'
+import { isProduction } from '../config'
+import { fail } from '../utils/responses'
 
 export function errorHandler(
   err: Error,
@@ -9,19 +11,9 @@ export function errorHandler(
   _next: NextFunction
 ) {
   console.error('[Error]', err.message)
-  res.status(500).json({
-    success:   false,
-    error:     process.env.NODE_ENV === 'production' ? 'Internal server error' : err.message,
-    code:      500,
-    timestamp: new Date().toISOString(),
-  })
+  fail(res, 500, isProduction() ? 'Internal server error' : err.message)
 }
 
 export function notFound(_req: Request, res: Response) {
-  res.status(404).json({
-    success:   false,
-    error:     'Route not found',
-    code:      404,
-    timestamp: new Date().toISOString(),
-  })
+  fail(res, 404, 'Route not found')
 }

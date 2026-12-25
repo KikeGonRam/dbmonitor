@@ -1,6 +1,6 @@
 import request from 'supertest'
-import app from '../src/app'
-import { bearer, tokenFor } from './helpers'
+import app from '../../src/app'
+import { bearer, tokenFor } from '../helpers'
 
 const auth = bearer(tokenFor())
 

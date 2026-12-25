@@ -1,16 +1,14 @@
 import {
-  clamp,
   cn,
   downloadBlob,
   formatBytes,
-  formatDuration,
+  formatDocSize,
+  formatMb,
   formatMs,
   formatNumber,
+  formatSeconds,
   formatTimestamp,
   formatUptime,
-  generateCSV,
-  severityLevel,
-  timeRangeToMs,
 } from '@/utils/helpers'
 
 describe('formatBytes (entrada en MB)', () => {
@@ -32,13 +30,7 @@ describe('formatNumber', () => {
   ])('%p -> %p', (n, esperado) => expect(formatNumber(n)).toBe(esperado))
 })
 
-describe('formatDuration y formatMs', () => {
-  it.each([
-    [250, '250ms'],
-    [1_500, '1.50s'],
-    [90_000, '1.5m'],
-  ])('formatDuration(%p) -> %p', (ms, esperado) => expect(formatDuration(ms)).toBe(esperado))
-
+describe('formatMs', () => {
   it('formatMs cambia a segundos desde 1000 ms', () => {
     expect(formatMs(999)).toBe('999ms')
     expect(formatMs(2_500)).toBe('2.50s')
@@ -53,33 +45,9 @@ describe('formatUptime', () => {
   ])('%p s -> %p', (s, esperado) => expect(formatUptime(s)).toBe(esperado))
 })
 
-describe('timeRangeToMs', () => {
-  it('devuelve milisegundos para cada rango', () => {
-    expect(timeRangeToMs('1h')).toBe(3_600_000)
-    expect(timeRangeToMs('6h')).toBe(6 * 3_600_000)
-    expect(timeRangeToMs('24h')).toBe(86_400_000)
-    expect(timeRangeToMs('7d')).toBe(7 * 86_400_000)
-    expect(timeRangeToMs('30d')).toBe(30 * 86_400_000)
-  })
-})
-
 describe('formatTimestamp', () => {
   it('da la hora en formato HH:MM:SS', () => {
     expect(formatTimestamp('2026-01-01T10:20:30Z')).toMatch(/\d{1,2}:\d{2}:\d{2}/)
-  })
-})
-
-describe('clamp y severityLevel', () => {
-  it('clamp limita al rango', () => {
-    expect(clamp(5, 0, 10)).toBe(5)
-    expect(clamp(-3, 0, 10)).toBe(0)
-    expect(clamp(99, 0, 10)).toBe(10)
-  })
-
-  it('severityLevel usa umbrales de advertencia y crítico', () => {
-    expect(severityLevel(10, 50, 90)).toBe('ok')
-    expect(severityLevel(50, 50, 90)).toBe('warning')
-    expect(severityLevel(90, 50, 90)).toBe('danger')
   })
 })
 
@@ -87,13 +55,6 @@ describe('cn', () => {
   it('une solo los valores verdaderos', () => {
     expect(cn('a', undefined, false, null, 'b')).toBe('a b')
     expect(cn()).toBe('')
-  })
-})
-
-describe('generateCSV', () => {
-  it('genera encabezado y filas, y cita los textos', () => {
-    const csv = generateCSV([{ a: 1, b: 'x,y' }, { a: 2, b: undefined }], ['a', 'b'])
-    expect(csv).toBe('a,b\n1,"x,y"\n2,""')
   })
 })
 
@@ -111,4 +72,24 @@ describe('downloadBlob', () => {
     expect(revoke).toHaveBeenCalledWith('blob:prueba')
     click.mockRestore()
   })
+})
+
+describe('formatMb, formatDocSize y formatSeconds', () => {
+  it('formatMb no baja a KB y admite los decimales de GB', () => {
+    expect(formatMb(0.5)).toBe('0.5 MB')
+    expect(formatMb(1536)).toBe('1.50 GB')
+    expect(formatMb(1536, 1)).toBe('1.5 GB')
+  })
+
+  it.each([
+    [512, '512 B'],
+    [2_048, '2.0 KB'],
+    [3 * 1_048_576, '3.00 MB'],
+  ])('formatDocSize(%p) -> %p', (bytes, esperado) => expect(formatDocSize(bytes)).toBe(esperado))
+
+  it.each([
+    [59, '59s'],
+    [125, '2m 5s'],
+    [7_260, '2h 1m'],
+  ])('formatSeconds(%p) -> %p', (s, esperado) => expect(formatSeconds(s)).toBe(esperado))
 })

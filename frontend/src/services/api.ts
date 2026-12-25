@@ -67,8 +67,3 @@ export async function exportData(
   const res = await api.post('/export', { format, sections, engine, range }, { responseType: 'blob' })
   return res.data as Blob
 }
-
-export async function login(username: string, password: string): Promise<{ token: string }> {
-  const res = await api.post<{ token: string }>('/auth/login', { username, password })
-  return res.data
-}

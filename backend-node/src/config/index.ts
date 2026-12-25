@@ -8,7 +8,7 @@
  *    producción únicamente si defines sus contraseñas por variables de entorno.
  */
 import bcrypt from 'bcryptjs'
-import type { User } from '../../shared/types'
+import type { User } from '../../../shared/types'
 
 /** Secreto usado solo en desarrollo y pruebas cuando no se define JWT_SECRET. */
 const DEV_SECRET = 'dbmonitor-solo-desarrollo-no-usar-en-produccion'
