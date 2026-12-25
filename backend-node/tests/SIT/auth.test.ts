@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import request from 'supertest'
-import app from '../src/app'
-import { bearer, tokenFor } from './helpers'
+import app from '../../src/app'
+import { bearer, tokenFor } from '../helpers'
 
 // Contraseñas generadas en cada ejecución: la API las lee del entorno al primer login,
 // así no hay credenciales escritas en el repositorio.

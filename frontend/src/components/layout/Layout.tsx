@@ -37,7 +37,8 @@ export default function Layout() {
         />
       )}
 
-      <div className={isMobile ? 'fixed inset-y-0 left-0 z-30' : 'relative'}>
+      {/* En móvil la barra plegada se oculta: la abre el botón de menú de la barra superior. */}
+      <div className={isMobile ? (collapsed ? 'hidden' : 'fixed inset-y-0 left-0 z-30') : 'relative'}>
         <Sidebar
           collapsed={collapsed}
           onToggle={() => setCollapsed(c => !c)}

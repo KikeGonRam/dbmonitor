@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { exportData } from '@/utils/api'
+import { exportData } from '@/services/api'
 import { useDbEngine } from '@/context/DbEngineContext'
 import { downloadBlob, cn } from '@/utils/helpers'
 import Icon from '@/components/ui/Icon'

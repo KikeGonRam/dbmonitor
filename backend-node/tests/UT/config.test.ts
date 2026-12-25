@@ -5,7 +5,7 @@ import {
   getJwtSecret,
   isProduction,
   loadUsers,
-} from '../src/config'
+} from '../../src/config'
 
 const env = (vars: Record<string, string>): NodeJS.ProcessEnv => vars as NodeJS.ProcessEnv
 const SECRET_OK = 'x'.repeat(MIN_SECRET_LENGTH)
