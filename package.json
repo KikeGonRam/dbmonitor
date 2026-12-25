@@ -22,7 +22,7 @@
     "setup": "npm install && npm run install:python"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^10.1.0"
   },
   "engines": {
     "node": ">=18.0.0"
